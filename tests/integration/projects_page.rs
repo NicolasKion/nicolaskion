@@ -407,12 +407,27 @@ async fn links_the_mutamarket_source_once_the_repository_is_public() {
     assert_eq!(featured["stargazersCount"], 3);
 }
 
-/// The featured lookup is by exact, case-sensitive full name.
+/// The featured lookup ignores case, as GitHub does.
 #[tokio::test]
-async fn featured_repositories_match_their_full_name_exactly() {
+async fn featured_repositories_match_their_full_name_in_any_case() {
     let app = app_with_repositories(vec![github_repository(json!({
         "full_name": "wormholesystems/Killfeed",
+        "html_url": "https://github.com/wormholesystems/Killfeed",
     }))])
+    .await;
+    assert_eq!(
+        app.home().await["featured"][1]["githubUrl"],
+        "https://github.com/wormholesystems/Killfeed"
+    );
+}
+
+/// Only the whole full name matches, owner included.
+#[tokio::test]
+async fn featured_repositories_do_not_match_part_of_their_full_name() {
+    let app = app_with_repositories(vec![
+        github_repository(json!({ "full_name": "WormholeSystems/killfeed-legacy" })),
+        github_repository(json!({ "full_name": "NicolasKion/killfeed" })),
+    ])
     .await;
     assert_eq!(app.home().await["featured"][1]["githubUrl"], Value::Null);
 }
