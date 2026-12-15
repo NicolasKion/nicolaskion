@@ -22,7 +22,7 @@ test('renders the dossier, featured work and repositories from the mock data', a
   await expect(dossier.getByText('14 repos · 63 stars')).toBeVisible();
   await expect(dossier.getByText(/MutaMarket\s*· 5 years ago/)).toBeVisible();
 
-  await expect(page.getByRole('article')).toHaveCount(8);
+  await expect(page.getByRole('article')).toHaveCount(7);
   await expect(page.getByText('14 repos / 63 stars')).toBeVisible();
   await expect(page.getByText('GitHub token missing')).toHaveCount(0);
   noErrors();
@@ -62,7 +62,7 @@ test('renders the whole page without javascript', async ({ browser }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Tools for EVE Online | Nicolas Kion');
   await expect(page.getByText('Strix Ridens [OWL.]')).toBeVisible();
-  await expect(page.getByRole('article')).toHaveCount(8);
+  await expect(page.getByRole('article')).toHaveCount(7);
   await expect(page.getByText('loganalyzer', { exact: true })).toBeVisible();
   await context.close();
 });

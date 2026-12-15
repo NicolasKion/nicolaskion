@@ -36,12 +36,7 @@ impl FeaturedSource {
     }
 }
 
-const WORMHOLE_SYSTEMS_LOGO: &str = "/logos/wormholesystems.png";
-const WORMHOLE_SYSTEMS_LOGO_SOURCE: &str = "https://raw.githubusercontent.com/WormholeSystems/WormholeSystems/HEAD/public/apple-touch-icon.png";
-const WORMHOLE_SYSTEMS_LOGO_DARK: &str = "/logos/wormholesystems-light.png";
-const WORMHOLE_SYSTEMS_LOGO_DARK_SOURCE: &str = "https://raw.githubusercontent.com/WormholeSystems/WormholeSystems/HEAD/public/apple-touch-icon-dark.png";
-
-pub const PROJECTS: [FeaturedSource; 8] = [
+pub const PROJECTS: [FeaturedSource; 7] = [
     FeaturedSource {
         logo: Some("/logos/mutamarket.svg"),
         logo_source: Some(
@@ -55,12 +50,16 @@ pub const PROJECTS: [FeaturedSource; 8] = [
         )
     },
     FeaturedSource {
-        logo: Some(WORMHOLE_SYSTEMS_LOGO),
-        logo_source: Some(WORMHOLE_SYSTEMS_LOGO_SOURCE),
-        logo_dark: Some(WORMHOLE_SYSTEMS_LOGO_DARK),
-        logo_dark_source: Some(WORMHOLE_SYSTEMS_LOGO_DARK_SOURCE),
+        logo: Some("/logos/wormholesystems.png"),
+        logo_source: Some(
+            "https://raw.githubusercontent.com/wormholesystems/wormholesystems/HEAD/frontend/static/apple-touch-icon.png",
+        ),
+        logo_dark: Some("/logos/wormholesystems-light.png"),
+        logo_dark_source: Some(
+            "https://raw.githubusercontent.com/wormholesystems/wormholesystems/HEAD/frontend/static/apple-touch-icon-dark.png",
+        ),
         site_url: Some("https://wormhole.systems"),
-        repository: Some("WormholeSystems/WormholeSystems"),
+        repository: Some("wormholesystems/wormholesystems"),
         ..FeaturedSource::new(
             "wormhole.systems",
             "A collaborative wormhole mapping and tracking tool for EVE Online.",
@@ -119,17 +118,6 @@ pub const PROJECTS: [FeaturedSource; 8] = [
         ..FeaturedSource::new(
             "Marketeer",
             "A desktop market tool for EVE Online that monitors your market exports, calculates competitive prices, and copies them to your clipboard.",
-        )
-    },
-    FeaturedSource {
-        logo: Some(WORMHOLE_SYSTEMS_LOGO),
-        logo_source: Some(WORMHOLE_SYSTEMS_LOGO_SOURCE),
-        logo_dark: Some(WORMHOLE_SYSTEMS_LOGO_DARK),
-        logo_dark_source: Some(WORMHOLE_SYSTEMS_LOGO_DARK_SOURCE),
-        repository: Some("WormholeSystems/wormholesystems-containers"),
-        ..FeaturedSource::new(
-            "wormhole.systems Containers",
-            "A Docker container setup to self-host a private wormhole.systems instance.",
         )
     },
 ];

@@ -61,8 +61,9 @@ pub fn stack_languages(all: &[Repository]) -> Vec<String> {
         .collect()
 }
 
-/// The featured projects, each matched by exact `fullName` to a public
-/// repository.
+/// The featured projects, each matched by `fullName` to a public
+/// repository. GitHub names ignore case, and so does the match: a rename
+/// that only changes the case must not make a project look closed source.
 pub fn featured_projects(
     sources: &[FeaturedSource],
     public: &[Repository],
@@ -73,7 +74,7 @@ pub fn featured_projects(
             let repository = source.repository.and_then(|full_name| {
                 public
                     .iter()
-                    .find(|repository| repository.full_name == full_name)
+                    .find(|repository| repository.full_name.eq_ignore_ascii_case(full_name))
             });
             FeaturedProject {
                 name: source.name.to_owned(),
