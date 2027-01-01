@@ -51,9 +51,9 @@
         <div class="flex max-w-xl flex-col gap-8">
           <div class="flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
             <span class="text-accent">//</span>
-            <span class="text-neutral-500 dark:text-neutral-400"
-              >EVE Online third party developer</span
-            >
+            <span class="text-neutral-500 dark:text-neutral-400">
+              EVE Online third party developer
+            </span>
           </div>
           <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Hi, I'm Nicolas.
@@ -115,9 +115,7 @@
                   <dt class="shrink-0 text-neutral-400 uppercase dark:text-neutral-500">
                     Alliance
                   </dt>
-                  <dd class="truncate">
-                    {character.allianceName} [{character.allianceTicker}]
-                  </dd>
+                  <dd class="truncate">{character.allianceName} [{character.allianceTicker}]</dd>
                 </div>
               {/if}
               <div class="flex justify-between gap-4">
@@ -148,9 +146,7 @@
             {#if data.repositories.length > 0}
               <div class="flex justify-between gap-4">
                 <dt class="text-neutral-400 uppercase dark:text-neutral-500">Open source</dt>
-                <dd>
-                  {data.repositories.length} repos · {stars} stars
-                </dd>
+                <dd>{data.repositories.length} repos · {stars} stars</dd>
               </div>
             {/if}
             {#if latest}
@@ -168,9 +164,7 @@
                   >
                     {latest.name}
                   </a>
-                  <span class="shrink-0 whitespace-nowrap">
-                    · {timeAgo(latest.pushedAt, now)}
-                  </span>
+                  <span class="shrink-0 whitespace-nowrap">· {timeAgo(latest.pushedAt, now)}</span>
                 </dd>
               </div>
             {/if}
@@ -388,8 +382,9 @@
         href="https://www.patreon.com/NicolasKion"
         target="_blank"
         class="font-medium text-ink underline underline-offset-4 transition-colors hover:text-accent dark:text-neutral-200"
-        >Patreon</a
-      >.
+      >
+        Patreon
+      </a>.
     </p>
 
     <footer
@@ -398,7 +393,7 @@
       <span class="text-accent">//</span>
       <span>{name}</span>
       <span class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a href={githubUrl} target="_blank" class="transition-colors hover:text-accent"> GitHub </a>
+        <a href={githubUrl} target="_blank" class="transition-colors hover:text-accent">GitHub</a>
         {#if data.character}
           <a
             href={data.character.zkillboardUrl}
